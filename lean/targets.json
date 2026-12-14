@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "58d40125c61503314b2db9f3b5de6613f9213fe3f2e34c0f7fa2667cb6e309b4",
-      "source": {
-        "revision": "6d6db336a1e1886e2c82d1b25621d5a2c6df2dc4",
-        "path": "README.md",
-        "sha256": "4b4241ce31b020be7c9f080f95a35d4129915a73bef4717eee615cdce5047021",
-        "authors": [
-          "Paul Erdős",
-          "Ronald L. Graham"
-        ],
-        "locator": "Erdős and Graham, 1979, Section 2, page 327. Erdős, 1981, Section II, Problem 1, equation (2).",
-        "prior_credit": "Kelley and Meka established a sufficient bound for length three. OpenAI's 2026 preprint gives an upper bound that implies the requested decay for every fixed length."
-      },
       "reading": {
         "en": {
           "statement": "For positive integers $N$ and $k\\ge 3$, let $r_k(N)$ be the largest cardinality of a subset of $\\{1,\\ldots,N\\}$ containing no nontrivial $k$-term arithmetic progression. A nontrivial progression has the form $a,a+d,\\ldots,a+(k-1)d$ with integers $a$ and $d$, where $d>0$. For every fixed integer $k\\ge3$ and every real $c$, does the following hold as $N\\to\\infty$?\n$$r_k(N)=o\\!\\left(\\frac{N}{(\\log N)^c}\\right)$$",
@@ -36,7 +23,44 @@
           "title": "避开等差数列的子集密度低于任意固定对数幂的倒数",
           "value": "这个命题检验每个固定长度下，无等差数列子集的最大密度是否比每个固定对数幂的倒数衰减得更快。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "空集可行且给基数 0，所有候选基数不超过 N。取足够大的 N 后 log N>0，有限前缀不改变 atTop 极限。",
+        "correspondence": {
+          "conclusion": "断言 r_k(N)=o(N/(log N)^c)，等价于最大密度乘固定对数幂的极限为零。",
+          "correspondence": "sSup 等于有效大小最大值。额外的一个单位对标准化极限无影响，整数指数的估计也覆盖全部实数指数。",
+          "definitions": "冻结 r_k(N) 取区间 [1,N] 的无非平凡 k 项等差数列子集的最大基数。原刊的强制阈值为这个基数加一。",
+          "hypotheses": "固定整数 k≥3 和实数 c，公差为正，N 沿自然数趋于无穷。所有这些参数的类型均在目标中表达。",
+          "reviewer": "site-review-NHDo4cJoW28KM8kLiCZEGjpDZLbS135O3AFFkRd8mdg",
+          "scope": "正向断言覆盖每个固定 k、c，否定给出某对固定参数失败。原问的估计允许极限阈值依赖 k、c。",
+          "source_statement": "1979 §2 印页 327 提出每个对数指数的估计。1981 §II 第 1 题式 (2) 明问每个 k 与 c。"
+        },
+        "dependencies": "使用 Mathlib 的 Finset.Icc、sSup、IsLittleO 和 Real.rpow。固定文献与上游 Lean 声明用作解答出处。",
+        "domains": "N、k 和等差数列参数都用自然数。公差严格为正。计算渐近比较时把基数转成实数，用自然对数与实指数。",
+        "evidence": {
+          "audit_sha256": "fda44c7474d825f5e921ae5e268027621663b63ef8a00f14c99bee2ed240f54d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "897e4f302dcf2f67808d3ea5a7141b2d719d1ae725df865dfa48dbeb70349a1f"
+        },
+        "nonvacuity": "每个正 N 的单元素子集可行。原刊的强制阈值和现代最大值仅差一。后续给出的定量界分别足以使归一化上界趋零。",
+        "preparer": "site-publication-6d6db336a1e1886e2c82d1b25621d5a2c6df2dc4",
+        "reviewer": "site-review-NHDo4cJoW28KM8kLiCZEGjpDZLbS135O3AFFkRd8mdg",
+        "source_sha256": "4b4241ce31b020be7c9f080f95a35d4129915a73bef4717eee615cdce5047021",
+        "target_digest": "58d40125c61503314b2db9f3b5de6613f9213fe3f2e34c0f7fa2667cb6e309b4"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős",
+          "Ronald L. Graham"
+        ],
+        "locator": "Erdős and Graham, 1979, Section 2, page 327. Erdős, 1981, Section II, Problem 1, equation (2).",
+        "path": "README.md",
+        "prior_credit": "Kelley and Meka established a sufficient bound for length three. OpenAI's 2026 preprint gives an upper bound that implies the requested decay for every fixed length.",
+        "revision": "6d6db336a1e1886e2c82d1b25621d5a2c6df2dc4",
+        "sha256": "4b4241ce31b020be7c9f080f95a35d4129915a73bef4717eee615cdce5047021"
+      },
+      "state": "ready",
+      "target_digest": "58d40125c61503314b2db9f3b5de6613f9213fe3f2e34c0f7fa2667cb6e309b4"
     }
   }
 }
