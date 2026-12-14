@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-172527-15FB-ProgressionFreeDensityDecaysFasterThanLogarithmicPowers",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "58d40125c61503314b2db9f3b5de6613f9213fe3f2e34c0f7fa2667cb6e309b4",
+      "source": {
+        "revision": "7b29578316a938457f275450c8e37903390cc48b",
+        "path": "README.md",
+        "sha256": "550a2ed5bc7fe3bd278fe43e7ef03bc8380d9284af99fc8579c7a76163616bbb",
+        "authors": [
+          "Paul Erdős",
+          "Ronald L. Graham"
+        ],
+        "locator": "Erdős and Graham, 1979, Section 2, page 327. Erdős, 1981, Section II, Problem 1, equation (2).",
+        "prior_credit": "Kelley and Meka established a sufficient bound for length three. OpenAI's 2026 preprint gives an upper bound that implies the requested decay for every fixed length."
+      },
+      "reading": {
+        "en": {
+          "statement": "For positive integers $N$ and $k\\ge 3$, let $r_k(N)$ be the largest cardinality of a subset of $\\{1,\\ldots,N\\}$ containing no nontrivial $k$-term arithmetic progression. A nontrivial progression has the form $a,a+d,\\ldots,a+(k-1)d$ with integers $a$ and $d$, where $d>0$. For every fixed integer $k\\ge3$ and every real $c$, does the following hold as $N\\to\\infty$?\n$$r_k(N)=o\\!\\left(\\frac{N}{(\\log N)^c}\\right)$$",
+          "title": "Progression-free density decays faster than every inverse logarithmic power",
+          "value": "This target tests whether the maximum density at every fixed progression length decays faster than each fixed inverse power of the logarithm."
+        },
+        "zh": {
+          "statement": "设 $N$ 为正整数，$k\\ge 3$ 为整数。令 $r_k(N)$ 为 $\\{1,\\ldots,N\\}$ 中不含非平凡 $k$ 项等差数列的子集的最大基数。非平凡等差数列形如 $a,a+d,\\ldots,a+(k-1)d$，其中 $a$ 和 $d$ 为整数且 $d>0$。 对每个固定整数 $k\\ge3$ 和每个实数 $c$，当 $N\\to\\infty$ 时，是否成立\n$$r_k(N)=o\\!\\left(\\frac{N}{(\\log N)^c}\\right)$$",
+          "title": "避开等差数列的子集密度低于任意固定对数幂的倒数",
+          "value": "这个命题检验每个固定长度下，无等差数列子集的最大密度是否比每个固定对数幂的倒数衰减得更快。"
+        }
+      }
+    }
+  }
 }
