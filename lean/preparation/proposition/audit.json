@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "N=0 或 1 的总化对数、除法和实幂取值仅影响有限前缀。阈值多一项贡献 (log N)^c/N，其极限为零。",
+      "clause": "all-fixed-lengths-all-logarithmic-powers",
+      "conclusion": "IsLittleO 在最终正的比较尺度 N/(log N)^c 上等价于归一化极限为零，保留原式的严格渐近衰减。",
+      "definitions": "sSup 作用于候选基数集合，空子集给出零且基数由 N 一致有界。正公差的 k 项定义覆盖从 i=0 到 k−1 的所有成员。",
+      "dependencies": "Mathlib 的有限集、自然数上确界、实对数和小 o 给出表示。固定论文含 log N 的正幂，而固定上游 Lean 界含 log log N 的大于一的幂，两者均足够。",
+      "hypotheses": "N 在渐近区间中为正整数，整数 k 至少为三。原文未限指数为某个事先选定的值，取正整数指数也足以推出实指数表述。",
+      "nonvacuity": "每个 N≥1 均可取单点避开 k 项数列。对 N 足够大，比较函数处处为正，极限表达真实的相对大小。",
+      "quantifiers": "对每个整数 k≥3 和每个固定实数 c 分别取 N→∞。阈值可随两参数变化，满足原文 for every k and c 的措辞。",
+      "scope_and_credit": "原估计归于 Erdős 和 Graham 1979，Erdős 1981 式 (2) 重述。Kelley–Meka 的归功限长度三。OpenAI 固定论文与 Lean 给出全长范围。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "897e4f302dcf2f67808d3ea5a7141b2d719d1ae725df865dfa48dbeb70349a1f",
+  "repository": "lean4human/L4H-20261214-172527-15FB-ProgressionFreeDensityDecaysFasterThanLogarithmicPowers",
+  "reviewer_operation": "site-review-NHDo4cJoW28KM8kLiCZEGjpDZLbS135O3AFFkRd8mdg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "原文式 (2) 的真假由对每个固定 k 与 c 的小 o 条件完全判定。现代最大基数和原强制阈值相差一，归一化的这一项趋零。负方向正好是至少一对固定参数的极限条件失败。",
+  "source_digest": "4b4241ce31b020be7c9f080f95a35d4129915a73bef4717eee615cdce5047021",
+  "target_id": "proposition"
+}
