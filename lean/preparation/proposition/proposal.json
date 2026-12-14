@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For positive integers $N$ and $k\\ge 3$, let $r_k(N)$ be the largest cardinality of a subset of $\\{1,\\ldots,N\\}$ containing no nontrivial $k$-term arithmetic progression. A nontrivial progression has the form $a,a+d,\\ldots,a+(k-1)d$ with integers $a$ and $d$, where $d>0$. For every fixed integer $k\\ge3$ and every real $c$, does the following hold as $N\\to\\infty$?\n$$r_k(N)=o\\!\\left(\\frac{N}{(\\log N)^c}\\right)$$",
+      "id": "all-fixed-lengths-all-logarithmic-powers",
+      "lean_fragment": "def wishpool_target_prop : Prop := (\nlet r : ℕ → ℕ → ℕ := fun k N =>\n  sSup ({m : ℕ | ∃ A : Finset ℕ,\n    A ⊆ Finset.Icc 1 N ∧\n    (¬ (∃ a d : ℕ, 0 < d ∧ ∀ i : ℕ, i < k → a + i * d ∈ A)) ∧\n    A.card = m} : Set ℕ)\n∀ (k : ℕ), 3 ≤ k → ∀ (c : ℝ),\n  Asymptotics.IsLittleO Filter.atTop\n    (fun N : ℕ => (r k N : ℝ))\n    (fun N : ℕ => (N : ℝ) / Real.rpow (Real.log (N : ℝ)) c)\n)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-6d6db336a1e1886e2c82d1b25621d5a2c6df2dc4",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target expresses the little-o bound separately for each fixed length and logarithmic exponent.",
+      "credit": "Erdős and Graham proposed the estimate in 1979. Erdős restated it as equation (2) in 1981. The fixed 2026 OpenAI paper and accompanying Lean theorem give sufficient bounds with distinct quantitative rates.",
+      "motivation": "The question asks how fast the largest progression-free density decays at each fixed progression length.",
+      "statement": "For positive integers $N$ and $k\\ge 3$, let $r_k(N)$ be the largest cardinality of a subset of $\\{1,\\ldots,N\\}$ containing no nontrivial $k$-term arithmetic progression. A nontrivial progression has the form $a,a+d,\\ldots,a+(k-1)d$ with integers $a$ and $d$, where $d>0$. For every fixed integer $k\\ge3$ and every real $c$, does the following hold as $N\\to\\infty$?\n$$r_k(N)=o\\!\\left(\\frac{N}{(\\log N)^c}\\right)$$",
+      "title": "Progression-free density decays faster than every inverse logarithmic power"
+    },
+    "zh": {
+      "contribution": "冻结目标对每个固定长度与对数指数逐一表达小 o 上界。",
+      "credit": "Erdős 与 Graham 于 1979 年提出估计，Erdős 于 1981 年在式（2）重述。OpenAI 的固定论文和配套 Lean 定理给出两个速率不同的充分上界。",
+      "motivation": "当等差数列长度固定时，问题追问最大无等差数列密度的衰减速率。",
+      "statement": "设 $N$ 为正整数，$k\\ge 3$ 为整数。令 $r_k(N)$ 为 $\\{1,\\ldots,N\\}$ 中不含非平凡 $k$ 项等差数列的子集的最大基数。非平凡等差数列形如 $a,a+d,\\ldots,a+(k-1)d$，其中 $a$ 和 $d$ 为整数且 $d>0$。 对每个固定整数 $k\\ge3$ 和每个实数 $c$，当 $N\\to\\infty$ 时，是否成立\n$$r_k(N)=o\\!\\left(\\frac{N}{(\\log N)^c}\\right)$$",
+      "title": "避开等差数列的子集密度低于任意固定对数幂的倒数"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-172527-15FB-ProgressionFreeDensityDecaysFasterThanLogarithmicPowers",
+  "review_scope": {
+    "boundary_cases": "空集可行且给基数 0，所有候选基数不超过 N。取足够大的 N 后 log N>0，有限前缀不改变 atTop 极限。",
+    "correspondence": {
+      "conclusion": "断言 r_k(N)=o(N/(log N)^c)，等价于最大密度乘固定对数幂的极限为零。",
+      "correspondence": "sSup 等于有效大小最大值。额外的一个单位对标准化极限无影响，整数指数的估计也覆盖全部实数指数。",
+      "definitions": "冻结 r_k(N) 取区间 [1,N] 的无非平凡 k 项等差数列子集的最大基数。原刊的强制阈值为这个基数加一。",
+      "hypotheses": "固定整数 k≥3 和实数 c，公差为正，N 沿自然数趋于无穷。所有这些参数的类型均在目标中表达。",
+      "reviewer": "site-review-NHDo4cJoW28KM8kLiCZEGjpDZLbS135O3AFFkRd8mdg",
+      "scope": "正向断言覆盖每个固定 k、c，否定给出某对固定参数失败。原问的估计允许极限阈值依赖 k、c。",
+      "source_statement": "1979 §2 印页 327 提出每个对数指数的估计。1981 §II 第 1 题式 (2) 明问每个 k 与 c。"
+    },
+    "dependencies": "使用 Mathlib 的 Finset.Icc、sSup、IsLittleO 和 Real.rpow。固定文献与上游 Lean 声明用作解答出处。",
+    "domains": "N、k 和等差数列参数都用自然数。公差严格为正。计算渐近比较时把基数转成实数，用自然对数与实指数。",
+    "nonvacuity": "每个正 N 的单元素子集可行。原刊的强制阈值和现代最大值仅差一。后续给出的定量界分别足以使归一化上界趋零。",
+    "preparer": "site-publication-6d6db336a1e1886e2c82d1b25621d5a2c6df2dc4",
+    "reviewer": "site-review-NHDo4cJoW28KM8kLiCZEGjpDZLbS135O3AFFkRd8mdg",
+    "source_sha256": "4b4241ce31b020be7c9f080f95a35d4129915a73bef4717eee615cdce5047021",
+    "target_digest": "58d40125c61503314b2db9f3b5de6613f9213fe3f2e34c0f7fa2667cb6e309b4"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős",
+      "Ronald L. Graham"
+    ],
+    "locator": "Erdős and Graham, 1979, Section 2, page 327. Erdős, 1981, Section II, Problem 1, equation (2).",
+    "path": "README.md",
+    "prior_credit": "Kelley and Meka established a sufficient bound for length three. OpenAI's 2026 preprint gives an upper bound that implies the requested decay for every fixed length.",
+    "revision": "6d6db336a1e1886e2c82d1b25621d5a2c6df2dc4",
+    "sha256": "4b4241ce31b020be7c9f080f95a35d4129915a73bef4717eee615cdce5047021"
+  },
+  "source_digest": "4b4241ce31b020be7c9f080f95a35d4129915a73bef4717eee615cdce5047021",
+  "sources": {
+    "README.md": {
+      "sha256": "4b4241ce31b020be7c9f080f95a35d4129915a73bef4717eee615cdce5047021"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\nlet r : ℕ → ℕ → ℕ := fun k N =>\n  sSup ({m : ℕ | ∃ A : Finset ℕ,\n    A ⊆ Finset.Icc 1 N ∧\n    (¬ (∃ a d : ℕ, 0 < d ∧ ∀ i : ℕ, i < k → a + i * d ∈ A)) ∧\n    A.card = m} : Set ℕ)\n∀ (k : ℕ), 3 ≤ k → ∀ (c : ℝ),\n  Asymptotics.IsLittleO Filter.atTop\n    (fun N : ℕ => (r k N : ℝ))\n    (fun N : ℕ => (N : ℝ) / Real.rpow (Real.log (N : ℝ)) c)\n)\n",
+    "state": "preparing",
+    "target_digest": "58d40125c61503314b2db9f3b5de6613f9213fe3f2e34c0f7fa2667cb6e309b4"
+  },
+  "target_id": "proposition"
+}
